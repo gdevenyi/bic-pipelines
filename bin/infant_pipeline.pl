@@ -24,6 +24,12 @@ use File::Temp qw/ tempdir /;
 my $verbose=1;
 my $clobber=0;
 my $fake=0;
+# NIHPD-study flags. Neither was ever declared, so this script has not compiled
+# under `use strict`. Left undef, which keeps both code paths disabled:
+# $nihpd_secret only gates register_in_db(), a stub that returns 0; $nihpd gates
+# NIHPD-specific output paths and put_selected_volumes_in_db().
+my $nihpd_secret;
+my $nihpd;
 my $prefix='./';
 my $manual;
 my $model;
